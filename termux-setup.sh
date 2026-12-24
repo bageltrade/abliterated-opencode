@@ -17,16 +17,19 @@ proot-distro install ubuntu 2>/dev/null || echo "[=] ubuntu already installed"
 echo "[*] installing opencode + ABLITERATED inside Ubuntu..."
 proot-distro login ubuntu -- bash -c "apt-get update -y && apt-get install -y curl ca-certificates && curl -fsSL $RAW | bash"
 
-echo "[*] creating the Termux-side 'abl' command..."
-cat > "$PREFIX/bin/abl" <<'SH'
+echo "[*] creating Termux-side 'abl' and 'oc' commands (both tunnel into Ubuntu)..."
+for name in abl oc; do
+  cat > "$PREFIX/bin/$name" <<'SH'
 #!/data/data/com.termux/files/usr/bin/sh
 exec proot-distro login ubuntu -- /root/.local/bin/oc "$@"
 SH
-chmod +x "$PREFIX/bin/abl"
+  chmod +x "$PREFIX/bin/$name"
+done
 
 echo
 echo "[+] DONE. Usage from Termux:"
 echo "    abl run 'hello world — plan then build'            # headless one-shot"
+echo "    oc run 'task'                                      # same thing (oc == abl on the Termux side)"
 echo "    abl run --agent abliterated -m opencode/deepseek-v4.1-flash-free 'task'"
 echo "    abl models                                          # list free models"
-echo "    proot-distro login ubuntu                           # interactive shell -> type: oc"
+echo "    proot-distro login ubuntu                           # interactive shell -> type: oc (full TUI)"

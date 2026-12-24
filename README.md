@@ -52,10 +52,13 @@ curl -fsSL https://raw.githubusercontent.com/bageltrade/abliterated-opencode/mai
 
 ```bash
 abl run 'hello world — plan then build'         # one-shot from plain Termux
+oc run 'task'                                    # identical (oc == abl from the Termux side)
 abl run --agent abliterated -m opencode/deepseek-v4.1-flash-free 'explain this repo'
 abl models                                       # list the 9 free models
 proot-distro login ubuntu                        # interactive shell → type: oc (full TUI)
 ```
+
+> **Note:** inside Termux (outside Ubuntu), the command is `abl` — plain `oc` only exists inside the distro shell. `termux-setup.sh` now installs both shims so either works.
 
 ### Option B — manual, step by step
 
